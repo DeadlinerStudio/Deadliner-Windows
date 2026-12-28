@@ -1,0 +1,33 @@
+Deadliner for Windows
+
+The source code is licensed under the GNU LGPL 2.1 or later (LICENSE in the
+repository). The following notes also cover packaged builds, which contain
+closed components and are not published.
+
+The desktop UI is derived from Deadliner for Mac (GNU LGPL 2.1 or later).
+DeadlinerCore is MIT licensed. The supplied CLI package provides its own
+GPL-3.0 license. The Lifi components bundled with the private Core package
+are proprietary. Packaged builds are for the builder's own computers. These
+open-source notices do not grant rights to redistribute Lifi.
+
+The following dependencies retain their respective notices and licenses:
+
+  Compose Multiplatform, AndroidX, Skiko, Kotlin, kotlinx libraries,
+  SQLDelight, Ktor, OkHttp, Okio and compose-fluent icons: Apache 2.0.
+  Fluent UI System Icons artwork: Microsoft, MIT.
+  Skia: Google and contributors, BSD. ICU data: Unicode and contributors.
+  JNA: Apache 2.0 or LGPL 2.1 or later. See the JNA jar's LICENSE.
+  SQLite JDBC: Apache 2.0 and the included Zentus notice. SLF4J: MIT.
+  Markdown inline parser (LifiInline.kt): ported from cmark-gfm, BSD 2-Clause
+  and MIT. See cmark-gfm.txt.
+  Title sorting tables (collation/): measured on macOS, based on Unicode
+  CLDR/ICU data. See ICU-Unicode.txt.
+  Nunito font: SIL Open Font License 1.1.
+  Regional date and collation data are exported using the public JDK 21
+  locale APIs. See Unicode-CLDR.md and the OpenJDK notices in runtime/legal.
+
+The exact dependency versions are in the filenames in app/. The original
+JARs retain their embedded notices. Both the ZIP and the MSI include the font
+and CLI licenses next to this file (OFL-Nunito.txt, CLI-GPL-3.0.txt). The ZIP
+also includes dependency notice files under licenses/dependencies. The Java
+runtime's license texts and third-party notices are under runtime/legal.

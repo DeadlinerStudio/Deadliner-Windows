@@ -1,0 +1,4 @@
+# License texts copied into licenses/ of both the portable ZIP (scripts/package_windows.py) and the MSI
+# (Gradle task stageAppResources). Format: <file name under licenses/>=<path in this repository>
+CLI-GPL-3.0.txt=.deadliner-core/cli-windows/CLI-LICENSE
+OFL-Nunito.txt=src/main/resources/fonts/OFL-Nunito.txt

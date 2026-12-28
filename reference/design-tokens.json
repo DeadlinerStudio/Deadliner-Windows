@@ -1,0 +1,2046 @@
+{
+  "$comment": "Deadliner 设计令牌（Windows 移植用）。键名沿用 Mac 源码里的类型名与属性名。颜色格式为 #RRGGBB 或 #RRGGBBAA（AA 为不透明度 00–FF）。尺寸单位是 macOS pt。1pt = 1.dp，字号 1pt = 1.sp，原样照搬，方便与参考截图逐像素对照；嫌小用设置里的「显示大小」放大，其默认值与 Mac 相同（displayScale.default）。Windows 不从本文件代码生成，而是手写 Kotlin 常量（theme/Tokens.kt，字段名沿用这里的键名），写成说明文字的项照说明手写，另用单元测试校验颜色和数值（见 README）。配套说明见 specs/08-分类归档与设计系统.md。",
+  "meta": {
+    "sourceFiles": [
+      "Sources/Theme/DeadlinerPalette.swift",
+      "Sources/Theme/ThemeAccent.swift",
+      "Sources/Theme/TopAtmosphere.swift",
+      "Sources/Theme/Glass.swift",
+      "Sources/Theme/CardLayout.swift",
+      "Sources/Theme/DisplayScale.swift",
+      "Sources/Theme/StatusColorSettings.swift",
+      "Sources/Features/Common/*.swift",
+      "Sources/Features/Overview/StatsShareStyle.swift",
+      "Sources/Stores/CategoryCommands.swift"
+    ],
+    "systemColorsMeasuredOn": "macOS 27.2.1 (26B131)。SwiftUI 命名色（.blue 等）和 NSColor 语义色在源码里没有数值，这里的值是在这台 Mac 上用 Color.resolve(in:) 与 NSAppearance(aqua / darkAqua) 解析出的 sRGB 值。旧版 macOS 的系统色不同，以参考截图为准。",
+    "groupedFormMeasuredOn": "macOS 27.2.1，离屏渲染 SwiftUI Form(.grouped) 后取像素（非源码常量，近似值）。",
+    "units": {
+      "length": "pt → dp",
+      "fontSize": "pt → sp",
+      "duration": "秒"
+    }
+  },
+  "systemColors": {
+    "$comment": "SwiftUI 命名色在浅色 / 深色下的实际值。源码中写作 Color.blue、.green 等的地方都对应这里。",
+    "light": {
+      "blue": "#0088FF",
+      "green": "#34C759",
+      "orange": "#FF8D28",
+      "red": "#FF383C",
+      "gray": "#8E8E93",
+      "indigo": "#6155F5",
+      "teal": "#00C3D0",
+      "brown": "#AC7F5E",
+      "cyan": "#00C0E8",
+      "mint": "#00C8B3",
+      "pink": "#FF2D55",
+      "purple": "#CB30E0",
+      "yellow": "#FFCC00",
+      "white": "#FFFFFF",
+      "black": "#000000"
+    },
+    "dark": {
+      "blue": "#0091FF",
+      "green": "#30D158",
+      "orange": "#FF9230",
+      "red": "#FF4245",
+      "gray": "#98989D",
+      "indigo": "#6D7CFF",
+      "teal": "#00D2E0",
+      "brown": "#B78A66",
+      "cyan": "#3CD3FE",
+      "mint": "#00DAC3",
+      "pink": "#FF375F",
+      "purple": "#DB34F2",
+      "yellow": "#FFD600",
+      "white": "#FFFFFF",
+      "black": "#000000"
+    }
+  },
+  "semanticColors": {
+    "$comment": "NSColor 语义色实测值（sRGB）。controlAccentColor 是 macOS 用户设置的系统强调色，这里是默认蓝。Windows 经典主题下，系统控件（开关、分段控件等）固定用这里的 controlAccentColor（#007AFF，浅深相同），不跟随 Windows 强调色；t.primary 仍用 systemColors.blue（#0088FF / #0091FF）。",
+    "light": {
+      "windowBackgroundColor": "#FFFFFF",
+      "controlBackgroundColor": "#FFFFFF",
+      "quaternaryLabelColor": "#00000019",
+      "labelColor": "#000000D8",
+      "secondaryLabelColor": "#0000007F",
+      "tertiaryLabelColor": "#00000042",
+      "separatorColor": "#0000001A",
+      "controlAccentColor": "#007AFF"
+    },
+    "dark": {
+      "windowBackgroundColor": "#1E1E1E",
+      "controlBackgroundColor": "#1E1E1E",
+      "quaternaryLabelColor": "#FFFFFF19",
+      "labelColor": "#FFFFFFD8",
+      "secondaryLabelColor": "#FFFFFF8C",
+      "tertiaryLabelColor": "#FFFFFF3F",
+      "separatorColor": "#FFFFFF1F",
+      "controlAccentColor": "#007AFF"
+    }
+  },
+  "groupedForm": {
+    "$comment": "系统分组表单 Form(.grouped)：分类详情、管理分类、新建分类、任务编辑器等弹窗都用它。近似实测值。纵向位置（480 宽离屏渲染实测）：第一组没有组标题时距顶 20，有组标题时距顶 46（sectionHeaderBlockHeightApprox）；相邻两组之间空 10，后一组带组标题时空 56；行高 36，行间分隔线 1。",
+    "light": {
+      "background": "#FFFFFF",
+      "groupBackground": "#F9F9F9",
+      "rowSeparator": "#EFEFEF"
+    },
+    "dark": {
+      "background": "#282828",
+      "groupBackground": "#313131",
+      "rowSeparator": "#3E3E3E"
+    },
+    "groupInsetHorizontal": 20,
+    "groupCornerRadiusApprox": 10,
+    "rowHeightApprox": 36,
+    "rowSeparatorWidth": 1,
+    "sectionHeaderBlockHeightApprox": 46
+  },
+  "palette": {
+    "$comment": "DeadlinerPalette.light / .dark。表面色取自系统语义色，品牌与状态色取自系统命名色。",
+    "light": {
+      "isDark": false,
+      "pageBg": "#FFFFFF",
+      "groupBg": "#FFFFFF",
+      "fieldBg": "#0000000D",
+      "segmentedBg": "#0000000F",
+      "segmentedSelected": "#FFFFFF",
+      "searchBg": "#0000000D",
+      "onSurface": "#000000D8",
+      "onSurfaceVariant": "#0000007F",
+      "cardBase": "#FFFFFF",
+      "primary": "#0088FF",
+      "secondary": "#34C759",
+      "tertiary": "#FF8D28",
+      "error": "#FF383C",
+      "abandoned": "#8E8E93",
+      "accentFab": "#FF6D6D",
+      "completedCheck": "#34C759"
+    },
+    "dark": {
+      "isDark": true,
+      "pageBg": "#1E1E1E",
+      "groupBg": "#1E1E1E",
+      "fieldBg": "#FFFFFF0D",
+      "segmentedBg": "#FFFFFF0F",
+      "segmentedSelected": "#1E1E1E",
+      "searchBg": "#FFFFFF0D",
+      "onSurface": "#FFFFFFD8",
+      "onSurfaceVariant": "#FFFFFF8C",
+      "cardBase": "#1E1E1E",
+      "primary": "#0091FF",
+      "secondary": "#30D158",
+      "tertiary": "#FF9230",
+      "error": "#FF4245",
+      "abandoned": "#98989D",
+      "accentFab": "#FF6D6D",
+      "completedCheck": "#30D158"
+    },
+    "sourceDefinition": {
+      "pageBg": "NSColor.windowBackgroundColor",
+      "groupBg": "NSColor.controlBackgroundColor",
+      "fieldBg": "NSColor.quaternaryLabelColor.opacity(0.5)",
+      "segmentedBg": "NSColor.quaternaryLabelColor.opacity(0.6)",
+      "segmentedSelected": "NSColor.controlBackgroundColor",
+      "searchBg": "NSColor.quaternaryLabelColor.opacity(0.5)",
+      "onSurface": "NSColor.labelColor",
+      "onSurfaceVariant": "NSColor.secondaryLabelColor",
+      "cardBase": "浅色 = groupBg（controlBackgroundColor）；深色 = pageBg（windowBackgroundColor）",
+      "primary": "Color.blue",
+      "secondary": "Color.green",
+      "tertiary": "Color.orange",
+      "error": "Color.red",
+      "abandoned": "Color.gray",
+      "accentFab": "Color(hex: 0xFF6D6D)",
+      "completedCheck": "Color.green"
+    },
+    "accentOverride": "ThemeAccent 不是 classic 时，primary 与 accentFab 都换成主题色（themeAccent.values.<key>.color 对应深浅色的值）。",
+    "unusedInMacSources": [
+      "searchBg",
+      "segmentedSelected"
+    ]
+  },
+  "indicatorStatus": {
+    "$comment": "IndicatorStatus：任务卡片状态色。indicator = solid × indicatorAlpha；indicatorStart = solid × indicatorAlpha × 0.45；overlay = solid × backgroundAlpha；卡片底色 base = palette.cardBase。overlayOnCardBase 是 overlay 叠在 cardBase 上的不透明结果，仅供核对。用户可在设置中覆盖 solid（见 statusColorSettings）。",
+    "order": [
+      "notStarted",
+      "undergo",
+      "near",
+      "passed",
+      "completed",
+      "completedAhead",
+      "completedEarly",
+      "abandoned"
+    ],
+    "titles": {
+      "notStarted": "未开始",
+      "undergo": "进行中",
+      "near": "即将到期",
+      "passed": "已逾期",
+      "completed": "已完成",
+      "completedAhead": "超前完成",
+      "completedEarly": "提前完成",
+      "abandoned": "已放弃"
+    },
+    "defaultColor": {
+      "notStarted": "palette.primary",
+      "undergo": "palette.primary",
+      "near": "palette.tertiary",
+      "passed": "palette.error",
+      "completed": "palette.secondary",
+      "completedAhead": "systemColors.indigo",
+      "completedEarly": "systemColors.teal",
+      "abandoned": "palette.abandoned"
+    },
+    "alphas": {
+      "notStarted": {
+        "indicatorAlpha": 0.55,
+        "indicatorStartAlpha": 0.2475,
+        "backgroundAlpha": 0.18
+      },
+      "undergo": {
+        "indicatorAlpha": 0.55,
+        "indicatorStartAlpha": 0.2475,
+        "backgroundAlpha": 0.18
+      },
+      "near": {
+        "indicatorAlpha": 0.65,
+        "indicatorStartAlpha": 0.2925,
+        "backgroundAlpha": 0.2
+      },
+      "passed": {
+        "indicatorAlpha": 0.65,
+        "indicatorStartAlpha": 0.2925,
+        "backgroundAlpha": 0.2
+      },
+      "completed": {
+        "indicatorAlpha": 0.65,
+        "indicatorStartAlpha": 0.2925,
+        "backgroundAlpha": 0.2
+      },
+      "completedAhead": {
+        "indicatorAlpha": 0.65,
+        "indicatorStartAlpha": 0.2925,
+        "backgroundAlpha": 0.2
+      },
+      "completedEarly": {
+        "indicatorAlpha": 0.65,
+        "indicatorStartAlpha": 0.2925,
+        "backgroundAlpha": 0.2
+      },
+      "abandoned": {
+        "indicatorAlpha": 0.65,
+        "indicatorStartAlpha": 0.2925,
+        "backgroundAlpha": 0.18
+      }
+    },
+    "light": {
+      "notStarted": {
+        "solid": "#0088FF",
+        "indicator": "#0088FF8C",
+        "indicatorStart": "#0088FF3F",
+        "overlay": "#0088FF2E",
+        "overlayOnCardBase": "#D1EAFF"
+      },
+      "undergo": {
+        "solid": "#0088FF",
+        "indicator": "#0088FF8C",
+        "indicatorStart": "#0088FF3F",
+        "overlay": "#0088FF2E",
+        "overlayOnCardBase": "#D1EAFF"
+      },
+      "near": {
+        "solid": "#FF8D28",
+        "indicator": "#FF8D28A6",
+        "indicatorStart": "#FF8D284B",
+        "overlay": "#FF8D2833",
+        "overlayOnCardBase": "#FFE8D4"
+      },
+      "passed": {
+        "solid": "#FF383C",
+        "indicator": "#FF383CA6",
+        "indicatorStart": "#FF383C4B",
+        "overlay": "#FF383C33",
+        "overlayOnCardBase": "#FFD7D8"
+      },
+      "completed": {
+        "solid": "#34C759",
+        "indicator": "#34C759A6",
+        "indicatorStart": "#34C7594B",
+        "overlay": "#34C75933",
+        "overlayOnCardBase": "#D6F4DE"
+      },
+      "completedAhead": {
+        "solid": "#6155F5",
+        "indicator": "#6155F5A6",
+        "indicatorStart": "#6155F54B",
+        "overlay": "#6155F533",
+        "overlayOnCardBase": "#DFDDFD"
+      },
+      "completedEarly": {
+        "solid": "#00C3D0",
+        "indicator": "#00C3D0A6",
+        "indicatorStart": "#00C3D04B",
+        "overlay": "#00C3D033",
+        "overlayOnCardBase": "#CCF3F6"
+      },
+      "abandoned": {
+        "solid": "#8E8E93",
+        "indicator": "#8E8E93A6",
+        "indicatorStart": "#8E8E934B",
+        "overlay": "#8E8E932E",
+        "overlayOnCardBase": "#EBEBEC"
+      }
+    },
+    "dark": {
+      "notStarted": {
+        "solid": "#0091FF",
+        "indicator": "#0091FF8C",
+        "indicatorStart": "#0091FF3F",
+        "overlay": "#0091FF2E",
+        "overlayOnCardBase": "#193347"
+      },
+      "undergo": {
+        "solid": "#0091FF",
+        "indicator": "#0091FF8C",
+        "indicatorStart": "#0091FF3F",
+        "overlay": "#0091FF2E",
+        "overlayOnCardBase": "#193347"
+      },
+      "near": {
+        "solid": "#FF9230",
+        "indicator": "#FF9230A6",
+        "indicatorStart": "#FF92304B",
+        "overlay": "#FF923033",
+        "overlayOnCardBase": "#4B3522"
+      },
+      "passed": {
+        "solid": "#FF4245",
+        "indicator": "#FF4245A6",
+        "indicatorStart": "#FF42454B",
+        "overlay": "#FF424533",
+        "overlayOnCardBase": "#4B2526"
+      },
+      "completed": {
+        "solid": "#30D158",
+        "indicator": "#30D158A6",
+        "indicatorStart": "#30D1584B",
+        "overlay": "#30D15833",
+        "overlayOnCardBase": "#22422A"
+      },
+      "completedAhead": {
+        "solid": "#6D7CFF",
+        "indicator": "#6D7CFFA6",
+        "indicatorStart": "#6D7CFF4B",
+        "overlay": "#6D7CFF33",
+        "overlayOnCardBase": "#2E314B"
+      },
+      "completedEarly": {
+        "solid": "#00D2E0",
+        "indicator": "#00D2E0A6",
+        "indicatorStart": "#00D2E04B",
+        "overlay": "#00D2E033",
+        "overlayOnCardBase": "#184245"
+      },
+      "abandoned": {
+        "solid": "#98989D",
+        "indicator": "#98989DA6",
+        "indicatorStart": "#98989D4B",
+        "overlay": "#98989D2E",
+        "overlayOnCardBase": "#343435"
+      }
+    }
+  },
+  "statusColorSettings": {
+    "storageKey": "task.statusColors",
+    "type": "String",
+    "default": "",
+    "format": "status=#RRGGBB，多项用 ; 连接，按 indicatorStatus.order 的顺序写出，例如 notStarted=#FFFFFF;passed=#12AB34",
+    "decode": "按 ; 分段，每段按第一个 = 分成两部分；状态名不认识或颜色不是 6 位十六进制（可带 #）的段直接忽略",
+    "colorOutput": "sRGB，每个分量 round(clamp(v,0,1)*255)，大写 #RRGGBB",
+    "syncs": false
+  },
+  "themeAccent": {
+    "storageKey": "theme.accent",
+    "type": "String",
+    "default": "classic",
+    "$comment": "color 为 null 表示经典：primary 保持 palette 里的 Color.blue，且系统控件强调色不改（Mac 上跟随系统；Windows 固定用 semanticColors.controlAccentColor #007AFF，不跟随 Windows 强调色）。其他主题同时改 primary、accentFab 和系统控件强调色（tint）。glowColors 只用于 glowStyle = vivid。",
+    "values": {
+      "classic": {
+        "displayName": "经典",
+        "color": null,
+        "glowColors": [
+          "#6AA9FF",
+          "#FF6AE6",
+          "#FFC36A"
+        ]
+      },
+      "cool": {
+        "displayName": "冷调",
+        "color": {
+          "light": "#7F9CB9",
+          "dark": "#7F9CB9"
+        },
+        "glowColors": [
+          "#7F9CB9",
+          "#8DAECF",
+          "#B7CCD9"
+        ]
+      },
+      "blue": {
+        "displayName": "晴空",
+        "color": {
+          "light": "#0088FF",
+          "dark": "#0091FF"
+        },
+        "glowColors": [
+          "#7B8CFF",
+          "#6FD3FF",
+          "#A5C8FF"
+        ]
+      },
+      "brown": {
+        "displayName": "琥珀",
+        "color": {
+          "light": "#AC7F5E",
+          "dark": "#B78A66"
+        },
+        "glowColors": [
+          "#B07D52",
+          "#D59A73",
+          "#F4C58C"
+        ]
+      },
+      "cyan": {
+        "displayName": "冰川",
+        "color": {
+          "light": "#00C0E8",
+          "dark": "#3CD3FE"
+        },
+        "glowColors": [
+          "#78E7FF",
+          "#A5FFF4",
+          "#8FD8FF"
+        ]
+      },
+      "gray": {
+        "displayName": "雾灰",
+        "color": {
+          "light": "#8E8E93",
+          "dark": "#98989D"
+        },
+        "glowColors": [
+          "#94A3B8",
+          "#C0CAD6",
+          "#E2E8F0"
+        ]
+      },
+      "green": {
+        "displayName": "森屿",
+        "color": {
+          "light": "#34C759",
+          "dark": "#30D158"
+        },
+        "glowColors": [
+          "#6EE7B7",
+          "#B7F27D",
+          "#8EEBC4"
+        ]
+      },
+      "indigo": {
+        "displayName": "深海",
+        "color": {
+          "light": "#6155F5",
+          "dark": "#6D7CFF"
+        },
+        "glowColors": [
+          "#8B7CFF",
+          "#6AC7FF",
+          "#A99CFF"
+        ]
+      },
+      "mint": {
+        "displayName": "薄荷",
+        "color": {
+          "light": "#00C8B3",
+          "dark": "#00DAC3"
+        },
+        "glowColors": [
+          "#83F7D5",
+          "#C6FFE4",
+          "#9DF2E0"
+        ]
+      },
+      "orange": {
+        "displayName": "落日",
+        "color": {
+          "light": "#FF8D28",
+          "dark": "#FF9230"
+        },
+        "glowColors": [
+          "#FF8A65",
+          "#FFD36E",
+          "#FFAF7A"
+        ]
+      },
+      "pink": {
+        "displayName": "樱语",
+        "color": {
+          "light": "#FF2D55",
+          "dark": "#FF375F"
+        },
+        "glowColors": [
+          "#FF8AD8",
+          "#FFC38F",
+          "#FFA6E2"
+        ]
+      },
+      "purple": {
+        "displayName": "暮紫",
+        "color": {
+          "light": "#CB30E0",
+          "dark": "#DB34F2"
+        },
+        "glowColors": [
+          "#D28BFF",
+          "#8FA8FF",
+          "#C3A1FF"
+        ]
+      },
+      "red": {
+        "displayName": "绯红",
+        "color": {
+          "light": "#FF383C",
+          "dark": "#FF4245"
+        },
+        "glowColors": [
+          "#FF7A8A",
+          "#FFB86A",
+          "#FF9C9C"
+        ]
+      },
+      "teal": {
+        "displayName": "潮汐",
+        "color": {
+          "light": "#00C3D0",
+          "dark": "#00D2E0"
+        },
+        "glowColors": [
+          "#66E3D7",
+          "#A6FFF1",
+          "#7FD9E8"
+        ]
+      },
+      "yellow": {
+        "displayName": "晨光",
+        "color": {
+          "light": "#FFCC00",
+          "dark": "#FFD600"
+        },
+        "glowColors": [
+          "#FFD95A",
+          "#FFF1A8",
+          "#FFE27F"
+        ]
+      }
+    },
+    "order": [
+      "classic",
+      "cool",
+      "blue",
+      "brown",
+      "cyan",
+      "gray",
+      "green",
+      "indigo",
+      "mint",
+      "orange",
+      "pink",
+      "purple",
+      "red",
+      "teal",
+      "yellow"
+    ]
+  },
+  "glowStyle": {
+    "storageKey": "theme.glowStyle",
+    "type": "String",
+    "default": "immersive",
+    "values": {
+      "immersive": "沉浸",
+      "vivid": "幻彩",
+      "off": "关闭"
+    },
+    "order": [
+      "immersive",
+      "vivid",
+      "off"
+    ]
+  },
+  "topAtmosphere": {
+    "height": 300,
+    "strength": {
+      "light": 0.18,
+      "dark": 0.32
+    },
+    "vividStrengthMultiplier": 1.25,
+    "immersive": {
+      "linearGradient": {
+        "direction": "top→bottom",
+        "stops": [
+          {
+            "color": "tone",
+            "alpha": "strength",
+            "location": 0
+          },
+          {
+            "color": "tone",
+            "alpha": "strength*0.45",
+            "location": 0.45
+          },
+          {
+            "color": "tone",
+            "alpha": 0,
+            "location": 1
+          }
+        ]
+      },
+      "radialGradients": [
+        {
+          "color": "tone",
+          "alpha": "strength*0.9",
+          "to": "clear",
+          "centerUnit": [
+            0.15,
+            0
+          ],
+          "startRadius": 0,
+          "endRadius": "height*0.9 (270)"
+        },
+        {
+          "color": "tone",
+          "alpha": "strength*0.6",
+          "to": "clear",
+          "centerUnit": [
+            0.85,
+            0.1
+          ],
+          "startRadius": 0,
+          "endRadius": "height*0.7 (210)"
+        }
+      ]
+    },
+    "vivid": {
+      "radialGradients": [
+        {
+          "color": "glowColors[0]",
+          "alpha": "s",
+          "to": "clear",
+          "centerUnit": [
+            0.1,
+            0
+          ],
+          "startRadius": 0,
+          "endRadius": "height (300)"
+        },
+        {
+          "color": "glowColors[1]",
+          "alpha": "s*0.9",
+          "to": "clear",
+          "centerUnit": [
+            0.55,
+            -0.1
+          ],
+          "startRadius": 0,
+          "endRadius": "height*0.9 (270)"
+        },
+        {
+          "color": "glowColors[2]",
+          "alpha": "s*0.85",
+          "to": "clear",
+          "centerUnit": [
+            0.95,
+            0.05
+          ],
+          "startRadius": 0,
+          "endRadius": "height*0.85 (255)"
+        }
+      ],
+      "s": "strength*1.25"
+    },
+    "off": "透明",
+    "mask": {
+      "direction": "top→bottom",
+      "alphaStops": [
+        [
+          0,
+          1
+        ],
+        [
+          0.5,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    "hitTesting": false,
+    "animation": {
+      "curve": "easeInOut",
+      "duration": 0.24,
+      "triggers": [
+        "tone",
+        "theme.glowStyle"
+      ]
+    },
+    "pageTones": {
+      "today": "TaskListView.tone(全部任务)：有进行中且已逾期 → palette.error；否则有进行中且 24 小时内到期 → palette.tertiary；否则 palette.primary",
+      "tasks": "TaskListView.tone(当前可见任务)，规则同上",
+      "habits": "palette.primary",
+      "capture": "palette.tertiary",
+      "overview": "palette.primary",
+      "focus": "#10B981",
+      "archive": "palette.secondary",
+      "settings": "palette.primary（主窗口里的设置页）"
+    }
+  },
+  "radius": {
+    "MiuixRadius": {
+      "card": 28,
+      "group": 20,
+      "field": 16,
+      "dialog": 28
+    },
+    "$comment": "MiuixRadius.dialog 在 Mac 源码中未被使用。MiuixRadius 的圆角都是 continuous（平滑圆角）。",
+    "CategoryChip": 10,
+    "CountPill": 12,
+    "monthGridCell": 7,
+    "timeField": 7,
+    "IconTile": "size × 0.27（continuous）",
+    "capsule": "高度的一半（胶囊）",
+    "groupedFormGroupApprox": 10
+  },
+  "card": {
+    "MiuixCard": {
+      "height": 76,
+      "padX": 16,
+      "padY": 12,
+      "gap": 10,
+      "minColumnWidth": 340
+    },
+    "$comment": "minColumnWidth 在 Mac 源码中未被使用；列数由 cardLayout 固定。"
+  },
+  "cardLayout": {
+    "storageKey": "cards.layout",
+    "type": "String",
+    "default": "single",
+    "values": {
+      "single": {
+        "title": "单列",
+        "systemImage": "rectangle.grid.1x2",
+        "columnCount": 1,
+        "maxContentWidth": 760
+      },
+      "double": {
+        "title": "双列",
+        "systemImage": "square.grid.2x2",
+        "columnCount": 2,
+        "maxContentWidth": 1320
+      },
+      "triple": {
+        "title": "三列",
+        "systemImage": "square.grid.3x2",
+        "columnCount": 3,
+        "maxContentWidth": 1800
+      }
+    },
+    "columnSpacing": 10,
+    "rowSpacing": 10,
+    "readableWidth": "内容最大宽度为 maxContentWidth，在可用宽度中水平居中",
+    "scrollerGutter": {
+      "legacyScrollerWidth": 17,
+      "overlayScrollerWidth": 0
+    }
+  },
+  "displayScale": {
+    "storageKey": "display.scale",
+    "type": "String",
+    "default": "standard",
+    "values": {
+      "compact": {
+        "title": "更紧凑",
+        "factor": 0.85
+      },
+      "slightlyCompact": {
+        "title": "稍紧凑",
+        "factor": 0.92
+      },
+      "standard": {
+        "title": "标准",
+        "factor": 1.0
+      },
+      "slightlyLarge": {
+        "title": "稍大",
+        "factor": 1.1
+      },
+      "large": {
+        "title": "更大",
+        "factor": 1.2
+      }
+    },
+    "order": [
+      "compact",
+      "slightlyCompact",
+      "standard",
+      "slightlyLarge",
+      "large"
+    ],
+    "appliesTo": "只缩放主窗口的侧栏与页面内容；设置窗口、弹窗、菜单栏面板不缩放"
+  },
+  "typography": {
+    "fontFamily": {
+      "mac": "系统字体 SF Pro（中文由系统回退到苹方 PingFang SC）",
+      "macSerifOption": "设置「衬线字体」（font.serif，Bool，默认 false）打开后用系统 serif 设计（拉丁文 New York，中文由系统选衬线字形）",
+      "windowsSuggestion": "只随应用打包一个开源拉丁圆体（例如 Nunito，OFL 许可，体积小），给数字和英文用，对应 Mac 的 SF Rounded（fontDesign rounded）；其余用 Windows 系统字体：正文 Segoe UI Variable（拉丁）+ Microsoft YaHei UI（中文），衬线 Georgia + 宋体（对应 New York 与 fontDesign serif），等宽 Cascadia Mono（对应 SF Mono 与 fontDesign monospaced）。接受导出图和 Mac 在字形上有细微差异。字体放在 PlatformFonts 接口后面，Mac 开发替身仍用 SF Pro / PingFang SC。数字需要等宽处用 tnum 特性或 Segoe UI Variable 的等宽数字"
+    },
+    "weights": {
+      "regular": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700
+    },
+    "textStyles": {
+      "$comment": "SwiftUI 文本样式在 macOS 上的字号（实测）",
+      "largeTitle": {
+        "size": 26,
+        "weight": "regular"
+      },
+      "title": {
+        "size": 22,
+        "weight": "regular"
+      },
+      "title2": {
+        "size": 17,
+        "weight": "regular"
+      },
+      "title3": {
+        "size": 15,
+        "weight": "regular"
+      },
+      "headline": {
+        "size": 13,
+        "weight": "bold"
+      },
+      "subheadline": {
+        "size": 11,
+        "weight": "regular"
+      },
+      "body": {
+        "size": 13,
+        "weight": "regular"
+      },
+      "callout": {
+        "size": 12,
+        "weight": "regular"
+      },
+      "footnote": {
+        "size": 10,
+        "weight": "regular"
+      },
+      "caption": {
+        "size": 10,
+        "weight": "regular"
+      },
+      "caption2": {
+        "size": 10,
+        "weight": "medium"
+      }
+    },
+    "components": {
+      "CategoryChip": {
+        "icon": {
+          "size": 10,
+          "weight": "semibold"
+        },
+        "text": {
+          "size": 11.5,
+          "weight": "semibold"
+        }
+      },
+      "CountPill": {
+        "size": 11.5,
+        "weight": "semibold"
+      },
+      "GroupedSection.title": {
+        "size": 12,
+        "weight": "medium"
+      },
+      "GroupedRow.icon": {
+        "size": 13,
+        "weight": "semibold"
+      },
+      "GroupedRow.title": {
+        "size": 14,
+        "weight": "regular"
+      },
+      "ArchiveContent.sectionTitle": {
+        "size": 13,
+        "weight": "semibold"
+      },
+      "ArchiveContent.emptyIcon": {
+        "size": 36
+      },
+      "ArchiveContent.emptyText": {
+        "style": "callout"
+      },
+      "IconTile.symbol": {
+        "size": "size × 0.56",
+        "weight": "semibold"
+      },
+      "CategoryRow.icon": {
+        "style": "callout",
+        "weight": "semibold"
+      },
+      "CategoryRow.counts": {
+        "style": "caption"
+      },
+      "CategoryFormView.iconButton": {
+        "style": "body",
+        "weight": "medium"
+      },
+      "CategoryChoiceChip": {
+        "text": {
+          "style": "callout",
+          "weight": "medium"
+        },
+        "icon": {
+          "style": "caption",
+          "weight": "semibold"
+        }
+      },
+      "DeadlinerDatePicker.field": {
+        "text": {
+          "style": "callout",
+          "weight": "medium",
+          "monospacedDigit": true
+        },
+        "icon": {
+          "style": "caption",
+          "weight": "semibold"
+        }
+      },
+      "PickerChip": {
+        "style": "callout",
+        "weight": "medium",
+        "monospacedDigit": true
+      },
+      "DeadlinerMonthGrid.title": {
+        "style": "headline",
+        "monospacedDigit": true
+      },
+      "DeadlinerMonthGrid.weekday": {
+        "style": "caption"
+      },
+      "DeadlinerMonthGrid.day": {
+        "style": "callout",
+        "monospacedDigit": true,
+        "weight": "regular；选中或今天为 semibold"
+      },
+      "DeadlinerMonthGrid.pageButton": {
+        "style": "caption",
+        "weight": "bold"
+      },
+      "DeadlinerDatePickerPanel.summary": {
+        "style": "callout",
+        "monospacedDigit": true
+      },
+      "DeadlinerDatePickerPanel.timeField": {
+        "style": "callout",
+        "weight": "medium",
+        "monospacedDigit": true
+      },
+      "DateRangeSheet.title": {
+        "style": "headline"
+      },
+      "DateRangeSheet.preset": {
+        "style": "callout",
+        "weight": "medium"
+      },
+      "DateRangeSheet.summary": {
+        "style": "callout"
+      },
+      "DateRangeSheet.hint": {
+        "style": "caption"
+      }
+    }
+  },
+  "spacing": {
+    "page": {
+      "paddingHorizontal": 24,
+      "paddingTop": 16,
+      "archivePaddingBottom": 32
+    },
+    "ArchiveContent": {
+      "sectionSpacing": 18,
+      "sectionTitleLeading": 4,
+      "emptyStateSpacing": 10
+    },
+    "GroupedSection": {
+      "titleSpacing": 6,
+      "titleLeading": 14,
+      "contentPaddingVertical": 6
+    },
+    "GroupedRow": {
+      "spacing": 12,
+      "paddingHorizontal": 14,
+      "minHeight": 44,
+      "trailingSpacerMin": 8,
+      "iconSize": 26
+    },
+    "CategoryChip": {
+      "iconTextSpacing": 4,
+      "paddingHorizontal": 6,
+      "height": 20,
+      "maxWidth": 128
+    },
+    "CountPill": {
+      "paddingHorizontal": 6,
+      "height": 20
+    },
+    "FlowLayout": {
+      "defaultSpacing": 8,
+      "colorSwatchSpacing": 10,
+      "iconGridSpacing": 8,
+      "sectionPaddingVertical": 4
+    },
+    "CategoryRow": {
+      "spacing": 12,
+      "iconSize": 26
+    },
+    "CategoryContentsRow": {
+      "spacing": 10,
+      "dotSize": 10
+    },
+    "CategoryFormView": {
+      "iconButtonSize": 34
+    },
+    "ColorSwatch": {
+      "size": 24,
+      "ringOutset": 4,
+      "ringWidth": 2.5
+    },
+    "CategoryChoiceChip": {
+      "iconTextSpacing": 4,
+      "paddingHorizontal": 10,
+      "height": 26
+    },
+    "DeadlinerDatePicker": {
+      "iconTextSpacing": 6,
+      "paddingHorizontal": 10,
+      "height": 26
+    },
+    "DeadlinerDatePickerPanel": {
+      "spacing": 12,
+      "padding": 14,
+      "width": 332,
+      "chipRowSpacing": 6,
+      "timeRowSpacerMin": 4,
+      "timeFieldWidth": 52,
+      "timeFieldHeight": 26
+    },
+    "PickerChip": {
+      "paddingHorizontal": 9,
+      "height": 26
+    },
+    "DeadlinerMonthGrid": {
+      "verticalSpacing": 6,
+      "columnSpacing": 4,
+      "cellHeight": 30,
+      "pageButtonSize": 26,
+      "rows": 6,
+      "columns": 7
+    },
+    "DateRangeSheet": {
+      "spacing": 16,
+      "padding": 20,
+      "presetSpacing": 8,
+      "presetPaddingHorizontal": 10,
+      "presetHeight": 26,
+      "gridSpacing": 20,
+      "gridsWidth": 580,
+      "summarySpacing": 2
+    },
+    "IconTile": {
+      "defaultSize": 20,
+      "sidebarSize": 20,
+      "settingsCardSize": 38,
+      "settingsHeaderSize": 40
+    },
+    "sheets": {
+      "CategoryBrowserSheet": {
+        "width": 520,
+        "height": 600
+      },
+      "CategoryManagerSheet": {
+        "width": 480,
+        "height": 560
+      },
+      "NewCategorySheet": {
+        "width": 480,
+        "height": 560
+      },
+      "TaskEditorSheet": {
+        "width": 520,
+        "height": 640
+      }
+    },
+    "mainWindow": {
+      "minWidth": 820,
+      "minHeight": 520,
+      "sidebarWidth": {
+        "min": 180,
+        "ideal": 210,
+        "max": 280
+      }
+    }
+  },
+  "shadow": {
+    "cardHoverLift": {
+      "$comment": "SwiftUI .shadow(color, radius, y)。深色模式阴影不透明度为 0（无阴影）。悬停时整体上移 1pt。",
+      "light": {
+        "rest": {
+          "color": "#000000",
+          "alpha": 0.04,
+          "radius": 1,
+          "x": 0,
+          "y": 1
+        },
+        "hover": {
+          "color": "#000000",
+          "alpha": 0.08,
+          "radius": 7,
+          "x": 0,
+          "y": 4
+        }
+      },
+      "dark": {
+        "rest": null,
+        "hover": null
+      },
+      "hoverOffsetY": -1
+    },
+    "glassFallback": {
+      "color": "#000000",
+      "alpha": 0.12,
+      "radius": 6,
+      "x": 0,
+      "y": 3
+    },
+    "IconTile": {
+      "color": "#000000",
+      "alpha": 0.12,
+      "radius": 0.5,
+      "x": 0,
+      "y": 0.5
+    }
+  },
+  "glass": {
+    "$comment": "deadlinerGlass：macOS 26+ 用系统 Liquid Glass（Glass.regular，可带 tint，可交互）；旧系统与 forceLegacyGlass 时用下面的回退样式。只用于浮在内容上的元素（撤销提示、多选操作栏、卡片悬停按钮、底部提示、菜单栏面板按钮等），卡片本身不用玻璃。",
+    "fallback": {
+      "fill": "系统 .regularMaterial（毛玻璃）",
+      "tintFillAlpha": 0.85,
+      "border": {
+        "color": "#FFFFFF",
+        "alpha": 0.12,
+        "width": 0.5
+      },
+      "shadow": "shadow.glassFallback"
+    },
+    "windowsSuggestion": "统一用参考图 *-legacy.png 那套毛玻璃退化样式，只用半透明色和模糊，不调用系统材质（不用 Mica / Acrylic），Windows 10 和 11 共用一套实现：surface 色 85% 不透明 + 0.5dp 白色 12% 描边 + glassFallback 阴影（与 *-legacy 截图一致）。"
+  },
+  "animation": {
+    "cardHoverLift": {
+      "curve": "easeOut",
+      "duration": 0.15
+    },
+    "topAtmosphere": {
+      "curve": "easeInOut",
+      "duration": 0.24
+    },
+    "celebration": {
+      "duration": 1.8,
+      "fadeOutLast": 0.6
+    },
+    "taskCardSweep": {
+      "curve": "easeInOut",
+      "duration": 0.8,
+      "$comment": "TaskCard 进度色块，任务页规格负责"
+    },
+    "undoToast": {
+      "curve": "easeOut",
+      "duration": 0.2,
+      "transition": "从底部移入 + 淡入",
+      "visibleSeconds": 5,
+      "$comment": "MainView"
+    },
+    "motto": {
+      "curve": "easeInOut",
+      "duration": 0.4,
+      "$comment": "任务页鼓励语"
+    }
+  },
+  "celebration": {
+    "storageKey": "celebration.enabled",
+    "type": "Bool",
+    "default": true,
+    "particleCount": 90,
+    "duration": 1.8,
+    "fadeOutLast": 0.6,
+    "gravity": 0.9,
+    "start": {
+      "leftX": 0.05,
+      "rightX": 0.95,
+      "y": 0.02,
+      "alternate": "偶数下标从左侧、奇数下标从右侧"
+    },
+    "velocityX": {
+      "min": 0.15,
+      "max": 0.65,
+      "direction": "左侧向右、右侧向左"
+    },
+    "velocityY": {
+      "min": -0.15,
+      "max": 0.35
+    },
+    "spinRadPerSecond": {
+      "min": -8,
+      "max": 8
+    },
+    "size": {
+      "min": 5,
+      "max": 10
+    },
+    "shapes": "随机：圆（size × size）或矩形（size × size/2）；绘制原点偏移 (-size/2, -size/4)",
+    "colors": [
+      "red",
+      "orange",
+      "yellow",
+      "green",
+      "mint",
+      "blue",
+      "indigo",
+      "pink",
+      "purple"
+    ],
+    "colorsNote": "取 systemColors 中对应深浅色的值",
+    "cullBelow": "y > 高度 + 20 时不画",
+    "units": "位置为窗口宽高的比例，速度为每秒的比例，gravity 为每秒² 的高度比例",
+    "skipWhen": [
+      "celebration.enabled = false",
+      "系统「减少动态效果」开启"
+    ]
+  },
+  "categoryColors": {
+    "$comment": "CategoryCommands.colors：分类与习惯颜色色板，也是 Core 预设分类使用的颜色。默认选第一个。",
+    "values": [
+      "#3B82F6",
+      "#8B5CF6",
+      "#10B981",
+      "#EF4444",
+      "#F59E0B",
+      "#EC4899",
+      "#06B6D4",
+      "#6366F1"
+    ],
+    "default": "#3B82F6"
+  },
+  "categoryIcons": {
+    "$comment": "CategoryCommands.iconKeys 的顺序即图标网格顺序；sfSymbol 为 Mac 实际显示的符号（CategoryIcons.symbols），fluentSuggestion 为 Windows 建议用的 Fluent UI System Icons 名称（需在所选图标库中确认存在）。未知 key 显示 folder。",
+    "order": [
+      "folder",
+      "inbox_tray",
+      "briefcase",
+      "office_building",
+      "book",
+      "education",
+      "edit",
+      "home",
+      "shopping",
+      "dining",
+      "coffee",
+      "health",
+      "medical",
+      "running",
+      "fitness",
+      "payment_card",
+      "cash",
+      "analytics",
+      "group",
+      "family",
+      "creativity",
+      "camera",
+      "music",
+      "reading",
+      "inspiration",
+      "calendar",
+      "time",
+      "flag",
+      "idea",
+      "travel",
+      "flight",
+      "gaming",
+      "tools",
+      "construction",
+      "nature",
+      "tag"
+    ],
+    "default": "folder",
+    "map": {
+      "folder": {
+        "sfSymbol": "folder",
+        "fluentSuggestion": "Folder"
+      },
+      "inbox_tray": {
+        "sfSymbol": "tray",
+        "fluentSuggestion": "MailInbox"
+      },
+      "briefcase": {
+        "sfSymbol": "briefcase",
+        "fluentSuggestion": "Briefcase"
+      },
+      "office_building": {
+        "sfSymbol": "building.2",
+        "fluentSuggestion": "BuildingMultiple"
+      },
+      "book": {
+        "sfSymbol": "book",
+        "fluentSuggestion": "BookOpen"
+      },
+      "education": {
+        "sfSymbol": "graduationcap",
+        "fluentSuggestion": "HatGraduation"
+      },
+      "edit": {
+        "sfSymbol": "pencil",
+        "fluentSuggestion": "Edit"
+      },
+      "home": {
+        "sfSymbol": "house",
+        "fluentSuggestion": "Home"
+      },
+      "shopping": {
+        "sfSymbol": "cart",
+        "fluentSuggestion": "Cart"
+      },
+      "dining": {
+        "sfSymbol": "fork.knife",
+        "fluentSuggestion": "Food"
+      },
+      "coffee": {
+        "sfSymbol": "cup.and.saucer",
+        "fluentSuggestion": "DrinkCoffee"
+      },
+      "health": {
+        "sfSymbol": "heart",
+        "fluentSuggestion": "Heart"
+      },
+      "medical": {
+        "sfSymbol": "stethoscope",
+        "fluentSuggestion": "Stethoscope"
+      },
+      "running": {
+        "sfSymbol": "figure.run",
+        "fluentSuggestion": "PersonRunning"
+      },
+      "fitness": {
+        "sfSymbol": "dumbbell",
+        "fluentSuggestion": "Dumbbell"
+      },
+      "payment_card": {
+        "sfSymbol": "creditcard",
+        "fluentSuggestion": "Payment"
+      },
+      "cash": {
+        "sfSymbol": "banknote",
+        "fluentSuggestion": "Money"
+      },
+      "analytics": {
+        "sfSymbol": "chart.bar",
+        "fluentSuggestion": "DataBarVertical"
+      },
+      "group": {
+        "sfSymbol": "person.3",
+        "fluentSuggestion": "PeopleTeam"
+      },
+      "family": {
+        "sfSymbol": "figure.2.and.child.holdinghands",
+        "fluentSuggestion": "PeopleCommunity"
+      },
+      "creativity": {
+        "sfSymbol": "paintpalette",
+        "fluentSuggestion": "Color"
+      },
+      "camera": {
+        "sfSymbol": "camera",
+        "fluentSuggestion": "Camera"
+      },
+      "music": {
+        "sfSymbol": "music.note",
+        "fluentSuggestion": "MusicNote1"
+      },
+      "reading": {
+        "sfSymbol": "book.closed",
+        "fluentSuggestion": "Book"
+      },
+      "inspiration": {
+        "sfSymbol": "sparkles",
+        "fluentSuggestion": "Sparkle"
+      },
+      "calendar": {
+        "sfSymbol": "calendar",
+        "fluentSuggestion": "CalendarLtr"
+      },
+      "time": {
+        "sfSymbol": "clock",
+        "fluentSuggestion": "Clock"
+      },
+      "flag": {
+        "sfSymbol": "flag",
+        "fluentSuggestion": "Flag"
+      },
+      "idea": {
+        "sfSymbol": "lightbulb",
+        "fluentSuggestion": "Lightbulb"
+      },
+      "travel": {
+        "sfSymbol": "globe",
+        "fluentSuggestion": "Globe"
+      },
+      "flight": {
+        "sfSymbol": "airplane",
+        "fluentSuggestion": "Airplane"
+      },
+      "gaming": {
+        "sfSymbol": "gamecontroller",
+        "fluentSuggestion": "Games"
+      },
+      "tools": {
+        "sfSymbol": "wrench.and.screwdriver",
+        "fluentSuggestion": "WrenchScrewdriver"
+      },
+      "construction": {
+        "sfSymbol": "hammer",
+        "fluentSuggestion": "Wrench（Fluent 无锤子时）"
+      },
+      "nature": {
+        "sfSymbol": "leaf",
+        "fluentSuggestion": "LeafOne"
+      },
+      "tag": {
+        "sfSymbol": "tag",
+        "fluentSuggestion": "Tag"
+      }
+    }
+  },
+  "iconTileTints": {
+    "$comment": "IconTile 的颜色（取 systemColors）。侧栏页面与设置分类。",
+    "pages": {
+      "today": "yellow",
+      "tasks": "blue",
+      "habits": "green",
+      "capture": "orange",
+      "overview": "indigo",
+      "focus": "red",
+      "archive": "brown",
+      "settings": "gray"
+    },
+    "settingsCategories": {
+      "sync": "blue",
+      "notifications": "red",
+      "lifi": "purple",
+      "backup": "teal",
+      "today": "yellow",
+      "menuBar": "indigo",
+      "taskCard": "orange",
+      "appearance": "pink",
+      "about": "gray"
+    },
+    "gradient": "上 color × 0.85 → 下 color"
+  },
+  "componentAlphas": {
+    "$comment": "组件里写死的透明度（颜色 × alpha）。isDark 时取 dark 值。",
+    "CategoryChip.background": {
+      "light": 0.14,
+      "dark": 0.22,
+      "color": "分类色（无效时 palette.primary）"
+    },
+    "CountPill.background": {
+      "light": {
+        "color": "#000000",
+        "alpha": 0.1
+      },
+      "dark": {
+        "color": "#FFFFFF",
+        "alpha": 0.1
+      }
+    },
+    "CategoryChoiceChip.unselectedBackground": {
+      "light": 0.12,
+      "dark": 0.22
+    },
+    "PickerChip.unselectedBackground": {
+      "light": 0.12,
+      "dark": 0.22
+    },
+    "DateRangeSheet.presetUnselectedBackground": {
+      "light": 0.12,
+      "dark": 0.22,
+      "color": "palette.primary"
+    },
+    "DeadlinerDatePicker.fieldBackground": {
+      "closed": {
+        "light": 0.09,
+        "dark": 0.18
+      },
+      "open": {
+        "light": 0.18,
+        "dark": 0.3
+      },
+      "color": "palette.primary"
+    },
+    "DeadlinerMonthGrid.pageButtonBackground": {
+      "light": 0.09,
+      "dark": 0.18,
+      "color": "palette.primary"
+    },
+    "DeadlinerMonthGrid.cell": {
+      "selected": "palette.primary（不透明）",
+      "inRange": {
+        "light": 0.16,
+        "dark": 0.3
+      },
+      "other": 0.04,
+      "disabledOpacity": 0.35,
+      "todayStrokeWidth": 1.5
+    },
+    "ArchiveContent.taskCardOpacity": 0.72,
+    "miuixCardBackground.tintDefault": 0.18
+  },
+  "statsShare": {
+    "$comment": "任务统计分享卡片（StatsShareStyle.swift）。卡片宽 360；导出 3 倍（1080 宽）。配色键 overview.share.palette，默认 fresh。",
+    "layouts": {
+      "summary": {
+        "title": "概要",
+        "height": 360,
+        "ratio": "1:1",
+        "capacity": 3
+      },
+      "activity": {
+        "title": "活动",
+        "height": 480,
+        "ratio": "3:4",
+        "capacity": 3
+      },
+      "report": {
+        "title": "长图",
+        "height": null,
+        "ratio": "高度随内容",
+        "capacity": null
+      }
+    },
+    "cardWidth": 360,
+    "styles": {
+      "cards": {
+        "title": "卡片",
+        "fontDesign": "rounded",
+        "corner": 14
+      },
+      "minimal": {
+        "title": "极简",
+        "fontDesign": "default",
+        "corner": 3
+      },
+      "editorial": {
+        "title": "杂志",
+        "fontDesign": "serif",
+        "corner": 0
+      },
+      "receipt": {
+        "title": "票据",
+        "fontDesign": "monospaced",
+        "corner": 2
+      }
+    },
+    "paletteOrder": [
+      "fresh",
+      "night",
+      "vivid",
+      "paper",
+      "forest",
+      "sunset",
+      "ink"
+    ],
+    "palettes": {
+      "fresh": {
+        "title": "清新",
+        "isDark": false,
+        "theme": {
+          "text": "#0F172A",
+          "secondary": "#64748B",
+          "accent": "#2563EB",
+          "negative": "#E5484D",
+          "panel": "#FFFFFFC7",
+          "panelBorder": "#2563EB1F",
+          "surface": "#FFFFFF",
+          "track": "#2563EB14",
+          "heat": "#2563EB",
+          "onHeat": "#FFFFFF",
+          "series": [
+            "#6366F1",
+            "#14B8A6",
+            "#10B981",
+            "#E5484D"
+          ],
+          "chart": [
+            "#2563EB",
+            "#14B8A6",
+            "#F59E0B",
+            "#EC4899",
+            "#8B5CF6",
+            "#10B981",
+            "#F97316",
+            "#0EA5E9",
+            "#E11D48",
+            "#84CC16",
+            "#6366F1"
+          ]
+        },
+        "background": [
+          {
+            "type": "linear",
+            "from": "top",
+            "to": "bottom",
+            "colors": [
+              "#E6EEFF",
+              "#F8FAFF",
+              "#FFFFFF"
+            ]
+          },
+          {
+            "type": "radial",
+            "center": "topTrailing",
+            "colors": [
+              "#93C5FD8C",
+              "transparent"
+            ],
+            "startRadius": 0,
+            "endRadius": 260
+          },
+          {
+            "type": "radial",
+            "center": "bottomLeading",
+            "colors": [
+              "#6EE7B738",
+              "transparent"
+            ],
+            "startRadius": 0,
+            "endRadius": 240
+          }
+        ]
+      },
+      "night": {
+        "title": "夜幕",
+        "isDark": true,
+        "theme": {
+          "text": "#FFFFFF",
+          "secondary": "#FFFFFF9E",
+          "accent": "#5EEAD4",
+          "negative": "#FB7185",
+          "panel": "#FFFFFF12",
+          "panelBorder": "#FFFFFF1F",
+          "surface": "#172036",
+          "track": "#FFFFFF12",
+          "heat": "#34D399",
+          "onHeat": "#052E2B",
+          "series": [
+            "#A78BFA",
+            "#22D3EE",
+            "#34D399",
+            "#FB7185"
+          ],
+          "chart": [
+            "#5EEAD4",
+            "#818CF8",
+            "#FBBF24",
+            "#F472B6",
+            "#60A5FA",
+            "#A3E635",
+            "#FB923C",
+            "#C084FC",
+            "#34D399",
+            "#F87171",
+            "#22D3EE"
+          ]
+        },
+        "background": [
+          {
+            "type": "linear",
+            "from": "top",
+            "to": "bottom",
+            "colors": [
+              "#0B1220",
+              "#0F172A",
+              "#111827"
+            ]
+          },
+          {
+            "type": "radial",
+            "center": "topLeading",
+            "colors": [
+              "#4F46E573",
+              "transparent"
+            ],
+            "startRadius": 0,
+            "endRadius": 280
+          },
+          {
+            "type": "radial",
+            "center": "bottomTrailing",
+            "colors": [
+              "#0D94884D",
+              "transparent"
+            ],
+            "startRadius": 0,
+            "endRadius": 260
+          }
+        ]
+      },
+      "vivid": {
+        "title": "炫彩",
+        "isDark": true,
+        "theme": {
+          "text": "#FFFFFF",
+          "secondary": "#FFFFFFC7",
+          "accent": "#FFFFFF",
+          "negative": "#FFE4E6",
+          "panel": "#FFFFFF29",
+          "panelBorder": "#FFFFFF3D",
+          "surface": "#FFFFFF29",
+          "track": "#FFFFFF24",
+          "heat": "#FFFFFF",
+          "onHeat": "#7C3AED",
+          "series": [
+            "#FFFFFF",
+            "#FFFFFFBF",
+            "#FFFFFF80",
+            "#FDA4AF"
+          ],
+          "chart": [
+            "#FFFFFF",
+            "#FDE68A",
+            "#99F6E4",
+            "#FBCFE8",
+            "#BAE6FD",
+            "#D9F99D",
+            "#FED7AA",
+            "#C7D2FE",
+            "#A7F3D0",
+            "#FECACA",
+            "#E9D5FF"
+          ]
+        },
+        "background": [
+          {
+            "type": "linear",
+            "from": "topLeading",
+            "to": "bottomTrailing",
+            "colors": [
+              "#4F46E5",
+              "#9333EA",
+              "#DB2777"
+            ]
+          },
+          {
+            "type": "radial",
+            "center": "bottomTrailing",
+            "colors": [
+              "#FDBA7473",
+              "transparent"
+            ],
+            "startRadius": 0,
+            "endRadius": 260
+          }
+        ]
+      },
+      "paper": {
+        "title": "纸本",
+        "isDark": false,
+        "theme": {
+          "text": "#1C1917",
+          "secondary": "#78716C",
+          "accent": "#B4441E",
+          "negative": "#B4441E",
+          "panel": "#1C191708",
+          "panelBorder": "#1C19172E",
+          "surface": "#FBF8F2",
+          "track": "#1C19170F",
+          "heat": "#1C1917",
+          "onHeat": "#F4EFE6",
+          "series": [
+            "#1C1917",
+            "#57534E",
+            "#A8A29E",
+            "#B4441E"
+          ],
+          "chart": [
+            "#1C1917",
+            "#B4441E",
+            "#2F5D62",
+            "#D6A35C",
+            "#57534E",
+            "#6B2D2D",
+            "#4A6B3F",
+            "#C9A227",
+            "#3E4C6E",
+            "#8C6A4F",
+            "#A8A29E"
+          ]
+        },
+        "background": [
+          {
+            "type": "solid",
+            "color": "#F4EFE6"
+          }
+        ]
+      },
+      "forest": {
+        "title": "森林",
+        "isDark": false,
+        "theme": {
+          "text": "#052E16",
+          "secondary": "#4D7C68",
+          "accent": "#059669",
+          "negative": "#DC2626",
+          "panel": "#FFFFFFB8",
+          "panelBorder": "#05966924",
+          "surface": "#FFFFFF",
+          "track": "#05966917",
+          "heat": "#059669",
+          "onHeat": "#FFFFFF",
+          "series": [
+            "#0EA5E9",
+            "#14B8A6",
+            "#22C55E",
+            "#DC2626"
+          ],
+          "chart": [
+            "#059669",
+            "#84CC16",
+            "#0EA5E9",
+            "#F59E0B",
+            "#0D9488",
+            "#6366F1",
+            "#EA580C",
+            "#16A34A",
+            "#CA8A04",
+            "#7C3AED",
+            "#65A30D"
+          ]
+        },
+        "background": [
+          {
+            "type": "linear",
+            "from": "top",
+            "to": "bottom",
+            "colors": [
+              "#E7F8EF",
+              "#F4FBF7",
+              "#FFFFFF"
+            ]
+          },
+          {
+            "type": "radial",
+            "center": "topLeading",
+            "colors": [
+              "#6EE7B773",
+              "transparent"
+            ],
+            "startRadius": 0,
+            "endRadius": 260
+          },
+          {
+            "type": "radial",
+            "center": "bottomTrailing",
+            "colors": [
+              "#BEF26440",
+              "transparent"
+            ],
+            "startRadius": 0,
+            "endRadius": 240
+          }
+        ]
+      },
+      "sunset": {
+        "title": "落日",
+        "isDark": false,
+        "theme": {
+          "text": "#431407",
+          "secondary": "#9A5B3F",
+          "accent": "#EA580C",
+          "negative": "#BE123C",
+          "panel": "#FFFFFF99",
+          "panelBorder": "#EA580C29",
+          "surface": "#FFF7ED",
+          "track": "#EA580C1A",
+          "heat": "#EA580C",
+          "onHeat": "#FFFFFF",
+          "series": [
+            "#DB2777",
+            "#F59E0B",
+            "#EA580C",
+            "#BE123C"
+          ],
+          "chart": [
+            "#EA580C",
+            "#DB2777",
+            "#F59E0B",
+            "#7C3AED",
+            "#E11D48",
+            "#0D9488",
+            "#C026D3",
+            "#D97706",
+            "#9F1239",
+            "#2563EB",
+            "#FBBF24"
+          ]
+        },
+        "background": [
+          {
+            "type": "linear",
+            "from": "topLeading",
+            "to": "bottomTrailing",
+            "colors": [
+              "#FFEDD5",
+              "#FFE4E6"
+            ]
+          },
+          {
+            "type": "radial",
+            "center": "topTrailing",
+            "colors": [
+              "#FDBA748C",
+              "transparent"
+            ],
+            "startRadius": 0,
+            "endRadius": 260
+          },
+          {
+            "type": "radial",
+            "center": "bottomLeading",
+            "colors": [
+              "#F9A8D459",
+              "transparent"
+            ],
+            "startRadius": 0,
+            "endRadius": 240
+          }
+        ]
+      },
+      "ink": {
+        "title": "墨黑",
+        "isDark": true,
+        "theme": {
+          "text": "#FFFFFF",
+          "secondary": "#FFFFFF8C",
+          "accent": "#FACC15",
+          "negative": "#F87171",
+          "panel": "#FFFFFF0F",
+          "panelBorder": "#FFFFFF29",
+          "surface": "#171717",
+          "track": "#FFFFFF14",
+          "heat": "#FACC15",
+          "onHeat": "#000000",
+          "series": [
+            "#FFFFFF",
+            "#FFFFFFB3",
+            "#FACC15",
+            "#F87171"
+          ],
+          "chart": [
+            "#FACC15",
+            "#FFFFFF",
+            "#F87171",
+            "#60A5FA",
+            "#4ADE80",
+            "#C084FC",
+            "#FB923C",
+            "#2DD4BF",
+            "#F472B6",
+            "#A3E635",
+            "#818CF8"
+          ]
+        },
+        "background": [
+          {
+            "type": "solid",
+            "color": "#0A0A0A"
+          }
+        ]
+      }
+    },
+    "themeFieldMeaning": {
+      "accent": "大数字、完成率、柱状图",
+      "negative": "逾期等需要提醒的数字",
+      "surface": "票据风格的纸条底色",
+      "track": "圆环、格子没有数据时的底色",
+      "heat": "完成活动格子的颜色（按数量调深浅）",
+      "onHeat": "格子上的文字颜色",
+      "series": "完成时机四段：超前、提前、按时、逾期",
+      "chart": "专注分类环形图颜色（按时长从多到少，11 种；「其他」用 secondary）"
+    },
+    "gradientNote": "线性渐变的多个颜色均匀分布（0、0.5、1）；径向渐变 startRadius/endRadius 为 pt，center 为卡片的角或边（topLeading = 左上，topTrailing = 右上，bottomLeading = 左下，bottomTrailing = 右下）。"
+  },
+  "dateFormats": {
+    "$comment": "日期选择器与日期范围使用的格式（中文 key / 英文翻译）。",
+    "monthDay": {
+      "zh": "M月d日",
+      "en": "MMM d"
+    },
+    "yearMonthDay": {
+      "zh": "yyyy年M月d日",
+      "en": "MMM d, yyyy"
+    },
+    "monthDayWeekday": {
+      "zh": "M月d日 EEE",
+      "en": "EEE, MMM d"
+    },
+    "yearMonthDayWeekday": {
+      "zh": "yyyy年M月d日 EEE",
+      "en": "EEE, MMM d, yyyy"
+    },
+    "monthTitle": {
+      "zh": "yyyy年M月",
+      "en": "MMMM yyyy"
+    },
+    "time": "HH:mm（两位数）",
+    "chipTime": "H:mm（如 9:00）",
+    "dateRangeStorage": "yyyy-MM-dd|yyyy-MM-dd（公历、en_US_POSIX、本地时区）",
+    "weekdayHeaders": {
+      "zh": [
+        "一",
+        "二",
+        "三",
+        "四",
+        "五",
+        "六",
+        "日"
+      ],
+      "en": "系统 veryShortStandaloneWeekdaySymbols，从周一排起（M T W T F S S）"
+    }
+  }
+}

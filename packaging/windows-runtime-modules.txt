@@ -1,0 +1,8 @@
+java.se
+jdk.accessibility
+jdk.charsets
+jdk.crypto.ec
+jdk.crypto.mscapi
+jdk.localedata
+jdk.unsupported
+jdk.zipfs

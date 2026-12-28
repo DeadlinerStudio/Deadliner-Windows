@@ -1,0 +1,29 @@
+# Core 包含闭源 Lifi：jar、运行时和下载缓存都不进仓库
+.deadliner-core/
+
+# 构建产物（便携 zip、MSI、离屏截图）只放本地
+build/
+.gradle/
+.kotlin/
+__pycache__/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+out/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 本地数据与诊断
+*.db
+*.db-shm
+*.db-wal
+*.log
+
+# 安装包含闭源 Lifi，任何位置都不提交
+*.exe
+*.msi
+*.zip

@@ -1,0 +1,5 @@
+# Mac zh_CN 拼音词组（scripts/measure_mac_collation.swift 生成）。每行是基本区锚点和依次排在其后的词组。
+陛 秘鲁
+虫 重庆
+弞 沈阳
+銺 藏文 藏语

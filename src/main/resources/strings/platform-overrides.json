@@ -1,0 +1,452 @@
+{
+  "$comment": "平台替换表。只改显示文字：key 与 strings.json 逐字相同，代码里照样写 tr(\"中文原文\")。overrides 的每个 key 必须在 strings.json 里；windowsOnly 是 Mac 没有的 Windows 专用文案（key 不在 strings.json 里），用途见 note。今天页样式说明、Lifi 介绍和「设置 → 今天」脚注随 A8=b 去掉日程 / 时间轴的说法。",
+  "overrides": {
+    "已经有一个正在进行的专注，请先结束它": {
+      "zh": "已经有一个正在进行的专注，请先结束它",
+      "en": "A focus session is already running. End it first.",
+      "note": "跟进 2026-12-19 Mac 文案。"
+    },
+    "在终端运行 deadliner serve，粘贴连接码以查看 CLI 任务。": {
+      "zh": "请粘贴兼容的本机只读服务提供的连接码。随附的 Windows CLI 暂不提供此服务。",
+      "en": "Paste a connection code from a compatible local read-only service. The bundled Windows CLI does not provide this service.",
+      "note": "C6：随附 CLI 没有 serve 子命令。"
+    },
+    "一句话快速添加任务或习惯（⌥⌘N）": {
+      "zh": "一句话快速添加任务或习惯（Ctrl+Alt+N）",
+      "en": "Quickly add a task or habit in one sentence (Ctrl+Alt+N)"
+    },
+    "上个月（⌘←）": {
+      "zh": "上个月（Ctrl+←）",
+      "en": "Previous month (Ctrl+←)"
+    },
+    "下个月（⌘→）": {
+      "zh": "下个月（Ctrl+→）",
+      "en": "Next month (Ctrl+→)"
+    },
+    "发送（⌘↩）": {
+      "zh": "发送（Ctrl+Enter）",
+      "en": "Send (Ctrl+Enter)",
+      "note": "A7 补充用词：不写成 Ctrl+↩"
+    },
+    "记下一个想法，按回车保存": {
+      "zh": "记下一个想法，按回车保存",
+      "en": "Jot down an idea and press Enter",
+      "note": "A7：键名按平台，Windows 键盘上叫 Enter；中文「回车」两边通用"
+    },
+    "添加子任务，回车确认": {
+      "zh": "添加子任务，回车确认",
+      "en": "Add a subtask, press Enter to confirm",
+      "note": "A7：同上"
+    },
+    "和 Lifi AI 对话（⌘L）": {
+      "zh": "和 Lifi AI 对话（Ctrl+L）",
+      "en": "Chat with Lifi AI (Ctrl+L)"
+    },
+    "启用后可以在 Lifi 对话窗口（⌘L）中让 AI 安排任务、建立习惯、回答关于任务的问题，并在快速添加中使用 AI 识别。只会连接下面填写的服务。": {
+      "zh": "启用后可以在 Lifi 对话窗口（Ctrl+L）中让 AI 安排任务、建立习惯、回答关于任务的问题，并在快速添加中使用 AI 识别。只会连接下面填写的服务。",
+      "en": "When enabled, you can ask AI in the Lifi chat window (Ctrl+L) to plan tasks, set up habits and answer questions about your tasks, and use AI recognition in Quick Add. Only the service below is contacted."
+    },
+    "多选任务（也可以按住 ⌘ 点按卡片）": {
+      "zh": "多选任务（也可以按住 Ctrl 点按卡片）",
+      "en": "Select multiple tasks (or Ctrl-click cards)"
+    },
+    "新建任务（⌘N）": {
+      "zh": "新建任务（Ctrl+N）",
+      "en": "New Task (Ctrl+N)"
+    },
+    "新建任务（⌘N）；点箭头新建习惯": {
+      "zh": "新建任务（Ctrl+N）；点箭头新建习惯",
+      "en": "New task (Ctrl+N); click the arrow for a new habit"
+    },
+    "立即同步（⌘R）": {
+      "zh": "立即同步（Ctrl+R）",
+      "en": "Sync Now (Ctrl+R)"
+    },
+    "按 ⌘N 新建任务，⌘F 搜索，⌘R 立即同步。这份引导可以在 设置 → 关于 中再次打开。": {
+      "zh": "按 Ctrl+N 新建任务，Ctrl+F 搜索，Ctrl+R 立即同步。这份引导可以在 设置 → 关于 中再次打开。",
+      "en": "Press Ctrl+N for a new task, Ctrl+F to search and Ctrl+R to sync now. You can open this guide again in Settings → About."
+    },
+    "与安卓相同：复制了别人分享的任务链接后切回 Deadliner，会询问是否添加。macOS 可能会先询问是否允许 Deadliner 读取剪贴板；只在剪贴板里是网址时才读取。不开启时，可以用菜单「编辑 → 从剪贴板导入分享链接」（⇧⌘V）。在任务的右键菜单中选「复制分享链接」，可以分享给手机或其他人。": {
+      "zh": "与安卓相同：复制了别人分享的任务链接后切回 Deadliner，会询问是否添加。只在剪贴板里是网址时才读取。不开启时，可以用菜单「编辑 → 从剪贴板导入分享链接」（Ctrl+Shift+V）。在任务的右键菜单中选「复制分享链接」，可以分享给手机或其他人。",
+      "en": "Like on Android: after you copy a task link someone shared and switch back to Deadliner, you'll be asked whether to add it. The clipboard is only read when it contains a web address. When off, use “Edit → Import Share Link from Clipboard” (Ctrl+Shift+V). Choose “Copy Share Link” in a task's context menu to share it with your phone or other people.",
+      "note": "A7：删去「macOS 可能会先询问是否允许 Deadliner 读取剪贴板」一句；⇧⌘V → Ctrl+Shift+V"
+    },
+    "专注记录会同步到手机；正在进行的计时只在这台 Mac 上。": {
+      "zh": "专注记录会同步到手机；正在进行的计时只在这台电脑上。",
+      "en": "Focus records sync to your phone; a running timer exists only on this PC."
+    },
+    "到期和习惯提醒由 Core 计算，与手机一致；临近提醒默认提前 1 天，可以改成提前几小时或几天（只在这台 Mac 上）。23:59 截止的任务原本在午夜前后提醒，开启后改在白天时间提醒（临近提醒移到它所在那天的白天）。同一时刻的多条任务提醒会合并成一条。": {
+      "zh": "到期和习惯提醒由 Core 计算，与手机一致；临近提醒默认提前 1 天，可以改成提前几小时或几天（只在这台电脑上）。23:59 截止的任务原本在午夜前后提醒，开启后改在白天时间提醒（临近提醒移到它所在那天的白天）。同一时刻的多条任务提醒会合并成一条。",
+      "en": "Due and habit reminders are computed by Core, the same as on the phone. The due-soon reminder defaults to 1 day ahead and can be changed to a number of hours or days (this PC only). Tasks due at 23:59 would normally be reminded around midnight; when on, they're reminded during the day instead (the due-soon reminder moves to the daytime of that day). Several task reminders at the same moment are combined into one."
+    },
+    "只影响这台 Mac 的任务页；按「完成时机」筛选时仍会显示。手机和同步数据不变。": {
+      "zh": "只影响这台电脑的任务页；按「完成时机」筛选时仍会显示。手机和同步数据不变。",
+      "en": "Only affects the Tasks page on this PC; they still show when filtering by completion timing. Your phone and synced data are unchanged."
+    },
+    "导入前会把当前数据自动保存到本机。\n\n启用同步时，导入不会删除手机或云端的数据：下次同步会按修改时间合并，云端较新的内容会保留。": {
+      "zh": "导入前会把当前数据自动保存到本机。\n\n启用同步时，导入不会删除手机或云端的数据：下次同步会按修改时间合并，云端较新的内容会保留。",
+      "en": "Before importing, your current data is saved on this PC automatically.\n\nWith sync on, importing doesn't delete data on your phone or in the cloud: the next sync merges by modification time, and newer cloud content is kept."
+    },
+    "导出全部任务、习惯、分类与专注记录，格式与手机端一致。导入会替换这台 Mac 上的全部数据，导入前自动保存一份当前数据。": {
+      "zh": "导出全部任务、习惯、分类与专注记录，格式与手机端一致。导入会替换这台电脑上的全部数据，导入前自动保存一份当前数据。",
+      "en": "Export all tasks, habits, categories and focus records in the same format as the phone. Importing replaces all data on this PC; your current data is saved automatically first."
+    },
+    "日程读取系统日历中今天的事件，第一次使用时需要允许读取日历；在「从日历导入」中取消勾选的日历不会显示。只影响这台 Mac。": {
+      "zh": "只影响这台电脑。",
+      "en": "Applies to this PC only.",
+      "note": "随 A8=b：Windows 今天页不显示日程，脚注只留「只影响这台电脑」"
+    },
+    "在简洁的基础上，加上今天已完成的任务、日历中今天的日程和今天的专注。": {
+      "zh": "在简洁的基础上，加上今天已完成的任务和今天的专注。",
+      "en": "Adds to Simple: tasks completed today and today's focus time.",
+      "note": "随 A8=b：今天页不显示日程"
+    },
+    "在标准的基础上，加上接下来 7 天的到期分布、「明天到期」分组、把日程和任务排在一起的时间轴、灵感和 Lifi 今日建议。": {
+      "zh": "在标准的基础上，加上接下来 7 天的到期分布、「明天到期」分组、灵感和 Lifi 今日建议。",
+      "en": "Adds to Standard: tasks due over the next 7 days, a Due tomorrow group, ideas, and Lifi's plan for today.",
+      "note": "随 A8=b：今天页不显示时间轴"
+    },
+    "在标准的基础上，加上接下来 7 天的到期分布、「明天到期」分组、把日程和任务排在一起的时间轴和灵感。": {
+      "zh": "在标准的基础上，加上接下来 7 天的到期分布、「明天到期」分组和灵感。",
+      "en": "Adds to Standard: tasks due over the next 7 days, a Due tomorrow group, and ideas.",
+      "note": "随 A8=b，同上（无 Lifi 的构建用；当前构建用不到，为与 key 表对齐一并覆盖）"
+    },
+    "让 Lifi 根据进行中的任务、今天的习惯和日程，排一个今天的做事顺序。日历中今天的安排会随请求一起发给 Lifi。": {
+      "zh": "让 Lifi 根据进行中的任务和今天的习惯，排一个今天的做事顺序。",
+      "en": "Let Lifi suggest an order for today based on your tasks in progress and today's habits.",
+      "note": "随 A8=b：请求不带日程"
+    },
+    "昵称会同步到其他设备；头像只保存在这台 Mac 上。": {
+      "zh": "昵称会同步到其他设备；头像只保存在这台电脑上。",
+      "en": "Your nickname syncs to other devices; the avatar stays on this PC."
+    },
+    "用「%@」替换这台 Mac 上的全部数据？": {
+      "zh": "用「%@」替换这台电脑上的全部数据？",
+      "en": "Replace all data on this PC with “%@”?"
+    },
+    "下载页提供的是公开版，不含 Lifi AI；当前使用的 AI 版需要在本机重新打包。": {
+      "zh": "下载页提供的是公开版，不含 Lifi AI；当前使用的 AI 版需要在本机重新打包。",
+      "en": "The download page offers the public build without Lifi AI; the AI build you're using needs to be packaged on this PC again."
+    },
+    "使用兼容 Chat Completions 的服务。启用后会向该服务发送月度指标和最多 50 个已完成任务标题，生成结果按月保存在本机；密钥保存在钥匙串。": {
+      "zh": "使用兼容 Chat Completions 的服务。启用后会向该服务发送月度指标和最多 50 个已完成任务标题，生成结果按月保存在本机；密钥保存在 Windows 凭据管理器。",
+      "en": "Use a service compatible with Chat Completions. When enabled, monthly metrics and up to 50 completed task titles are sent to it; results are stored on this PC by month, and the key is kept in Credential Manager."
+    },
+    "使用兼容 Chat Completions 的服务；与「概览 → 月度洞察」共用这份配置。密钥保存在钥匙串。": {
+      "zh": "使用兼容 Chat Completions 的服务；与「概览 → 月度洞察」共用这份配置。密钥保存在 Windows 凭据管理器。",
+      "en": "Use a service compatible with Chat Completions; this configuration is shared with “Overview → Monthly Insight”. The key is kept in Credential Manager."
+    },
+    "已保存在钥匙串（留空则不修改）": {
+      "zh": "已保存在 Windows 凭据管理器（留空则不修改）",
+      "en": "Saved in Credential Manager (leave empty to keep)"
+    },
+    "无法把密码保存到钥匙串": {
+      "zh": "无法把密码保存到 Windows 凭据管理器",
+      "en": "Couldn't save the password to Credential Manager"
+    },
+    "钥匙串保存失败": {
+      "zh": "Windows 凭据管理器保存失败",
+      "en": "Couldn't save to Credential Manager"
+    },
+    "在访达中显示": {
+      "zh": "在资源管理器中显示",
+      "en": "Show in File Explorer"
+    },
+    "在菜单栏显示 Deadliner": {
+      "zh": "在托盘显示 Deadliner",
+      "en": "Show Deadliner in the system tray"
+    },
+    "在菜单栏查看今天到期、逾期和习惯进度，点击打开面板。样式和面板内容都可以在设置中调整。": {
+      "zh": "在托盘查看今天到期、逾期和习惯进度，点击打开面板。样式和面板内容都可以在设置中调整。",
+      "en": "See what's due today, overdue and your habit progress in the system tray; click to open the panel. The style and panel content can be changed in Settings."
+    },
+    "应用在后台或只开着菜单栏时的同步间隔；在前台时会在修改后和每分钟自动同步": {
+      "zh": "应用在后台或只开着托盘时的同步间隔；在前台时会在修改后和每分钟自动同步",
+      "en": "Sync interval when the app is in the background or only in the system tray; in the foreground it syncs after changes and every minute"
+    },
+    "用于任务卡片的底色和进度条，以及菜单栏面板。「未开始」指开始时间还没到的任务。颜色只保存在这台 Mac 上。": {
+      "zh": "用于任务卡片的底色和进度条，以及托盘面板。「未开始」指开始时间还没到的任务。颜色只保存在这台电脑上。",
+      "en": "Used for task card backgrounds and progress bars, and the system tray panel. “Not started” means tasks whose start time hasn't come yet. Colors are stored only on this PC."
+    },
+    "菜单栏": {
+      "zh": "托盘",
+      "en": "System Tray"
+    },
+    "菜单栏图标与下拉面板的内容。": {
+      "zh": "托盘图标与下拉面板的内容。",
+      "en": "The system tray icon and the contents of its panel."
+    },
+    "菜单栏显示": {
+      "zh": "托盘显示",
+      "en": "System tray display"
+    },
+    "菜单栏：随时看今天要做的事": {
+      "zh": "托盘：随时看今天要做的事",
+      "en": "System tray: see today's to-dos at any time"
+    },
+    "在所有窗口最上层显示正在进行的任务和今天的习惯（分两组）。「第一次打开电脑」指每天第一次启动、唤醒或解锁这台 Mac，需要 Deadliner 正在运行或已设为开机自启。": {
+      "zh": "在所有窗口最上层显示正在进行的任务和今天的习惯（分两组）。「第一次打开电脑」指每天第一次启动、唤醒或解锁这台电脑，需要 Deadliner 正在运行或已加入 Windows 启动项。",
+      "en": "Shows active tasks and today's habits (in two groups) above all windows. “First time you open the computer” means the first launch, wake or unlock of this PC each day; Deadliner must be running or added to Windows startup apps.",
+      "note": "A7：Windows 版不加开机自启开关（A25），改为「已加入 Windows 启动项」"
+    },
+    "打开系统设置": {
+      "zh": "打开 Windows 设置",
+      "en": "Open Windows Settings"
+    },
+    "系统设置中没有允许 Deadliner 发送通知。": {
+      "zh": "Windows 设置中没有允许 Deadliner 发送通知。",
+      "en": "Deadliner isn't allowed to send notifications in Windows Settings."
+    },
+    "系统设置中没有允许 Deadliner 发送通知，可以在「系统设置 → 通知」中打开。": {
+      "zh": "Windows 设置中没有允许 Deadliner 发送通知，可以在「Windows 设置 → 系统 → 通知」中打开。",
+      "en": "Deadliner isn't allowed to send notifications in Windows Settings. You can turn them on in “Windows Settings → System → Notifications”.",
+      "note": "A7 补充用词：用 Windows 10、11 上的实际路径"
+    },
+    "管理截止时间、习惯和灵感。Mac 版与手机共用同一套数据和规则，通过 WebDAV 与手机双向同步。": {
+      "zh": "管理截止时间、习惯和灵感。Windows 版与手机共用同一套数据和规则，通过 WebDAV 与手机双向同步。",
+      "en": "Manage deadlines, habits and ideas. The Windows version shares the same data and rules as the phone and syncs with it both ways over WebDAV."
+    },
+    "这是习惯的分享链接，Mac 暂时只能导入任务": {
+      "zh": "这是习惯的分享链接，Windows 版暂时只能导入任务",
+      "en": "This is a habit share link; the Windows version can only import tasks for now"
+    },
+    "提醒会随同步保存到手机；开启「设置 → 通知 → 习惯打卡提醒」后，Mac 也会在提醒时间发送系统通知。": {
+      "zh": "提醒会随同步保存到手机；开启「设置 → 通知 → 习惯打卡提醒」后，这台电脑也会在提醒时间发送系统通知。",
+      "en": "Reminders sync to your phone; with “Settings → Notifications → Habit check-in reminders” on, this PC also sends a notification at the reminder time."
+    },
+    "面板使用 Liquid Glass（macOS 26 及以上）；更早的系统使用毛玻璃。": {
+      "zh": "面板使用半透明的毛玻璃效果。",
+      "en": "The panel uses a frosted glass effect.",
+      "note": "「设置 → 托盘」的脚注（A18）（07 gaps N15）"
+    }
+  },
+  "windowsOnly": {
+    "sync.invalidRemote": {
+      "zh": "云端返回的内容不是可识别的同步文件。请检查服务地址和登录状态。",
+      "en": "The server did not return a recognizable sync file. Check the service address and your sign-in status.",
+      "note": "拒绝登录页、空响应、错误 JSON 和不兼容的文件。"
+    },
+    "lifi.providerTitle": {
+      "zh": "保存新的 AI 配置？",
+      "en": "Save new AI settings?",
+      "note": "2026-12-19 Lifi 配置与权限提示。"
+    },
+    "lifi.providerNotice": {
+      "zh": "将开始新对话，关闭自动读取和静默添加。旧对话会保留在本机。下次聊天会把已保存的用户画像和碎片记忆发送给新服务，可先到记忆管理检查。",
+      "en": "This starts a new chat and turns off automatic reads and silent additions. Old conversations stay on this device. Your next chat will send your saved profile and memory fragments to the new service. You can review them in Memory Management first.",
+      "note": "2026-12-19 Lifi 配置与权限提示。"
+    },
+    "lifi.monthlyOn": {
+      "zh": "月度洞察将使用新服务。",
+      "en": "Monthly Insights will use the new service.",
+      "note": "2026-12-19 Lifi 配置与权限提示。"
+    },
+    "lifi.monthlyOff": {
+      "zh": "月度洞察将关闭，可在概览中重新启用。",
+      "en": "Monthly Insights will be turned off. You can re-enable it in Overview.",
+      "note": "2026-12-19 Lifi 配置与权限提示。"
+    },
+    "lifi.providerSave": {
+      "zh": "保存并开始新对话",
+      "en": "Save and Start a New Chat",
+      "note": "2026-12-19 Lifi 配置与权限提示。"
+    },
+    "lifi.providerChanged": {
+      "zh": "AI 配置已变更，请检查后重新保存。",
+      "en": "AI settings have changed. Review them before saving again.",
+      "note": "2026-12-19 Lifi 配置与权限提示。"
+    },
+    "lifi.invalidRange": {
+      "zh": "查询天数不能为负数。",
+      "en": "The number of days cannot be negative.",
+      "note": "2026-12-19 Lifi 配置与权限提示。"
+    },
+    "lifi.policyBlocked": {
+      "zh": "当前策略不允许执行此操作。",
+      "en": "The current policy does not allow this action.",
+      "note": "Core 在工具或事件层明确禁用该操作。"
+    },
+    "lifi.deadlineTarget": {
+      "zh": "任务：%@",
+      "en": "Task: %@",
+      "note": "改期授权卡只展示被修改任务的本地标题。"
+    },
+    "lifi.deadlineChanged": {
+      "zh": "任务已更改或删除，请重新确认截止时间。",
+      "en": "This task changed or was deleted. Please confirm the deadline again.",
+      "note": "确认期间目标或内容发生变化时终止当前轮次。"
+    },
+    "lifi.readDays": {
+      "zh": "时间范围为当前时间前后各 %lld 天。",
+      "en": "The time range spans %lld days before and after the current time.",
+      "note": "2026-12-19 Lifi 配置与权限提示。"
+    },
+    "lifi.readAnyDate": {
+      "zh": "可能包含任意日期的任务。",
+      "en": "Tasks from any date may be included.",
+      "note": "2026-12-19 Lifi 配置与权限提示。"
+    },
+    "lifi.readTaskFields": {
+      "zh": "将发送最多 %lld 个任务的标识、标题、截止时间、状态和备注前 40 个字符。",
+      "en": "For up to %lld tasks, the ID, title, deadline, status, and first 40 characters of the note will be sent.",
+      "note": "2026-12-19 Lifi 配置与权限提示。"
+    },
+    "lifi.readHabitFields": {
+      "zh": "将发送匹配习惯的标识、名称、目标和状态，包括已归档的习惯。",
+      "en": "The IDs, names, goals, and status of matching habits, including archived habits, will be sent.",
+      "note": "2026-12-19 Lifi 配置与权限提示。"
+    },
+    "lifi.undoTaskChanged": {
+      "zh": "任务已有变更或专注记录，未撤回。请到任务页查看。",
+      "en": "This task has changed or has focus records and was not removed. Check it in Tasks.",
+      "note": "保留旧卡片创建后编辑过或已有专注的任务。"
+    },
+    "lifi.undoHabitChanged": {
+      "zh": "习惯已有变更、打卡或专注记录，未撤回。请到习惯页查看。",
+      "en": "This habit has changed or has check-ins or focus records and was not removed. Check it in Habits.",
+      "note": "保留旧卡片创建后编辑过或已有记录的习惯。"
+    },
+    "share.androidMenu": {
+      "zh": "复制 Android v6 链接…",
+      "en": "Copy Android v6 Link…",
+      "note": "分享菜单。没有截止时间时禁用。"
+    },
+    "share.androidCopy": {
+      "zh": "复制 Android v6 链接",
+      "en": "Copy Android v6 Link",
+      "note": "用户选择 v6 后的确认标题。"
+    },
+    "share.androidSummary": {
+      "zh": "只分享任务标题、截止时间（精确到分钟）和备注。开始时间、星标、分类和子任务不会传递。",
+      "en": "Only the title, deadline (to the minute), and note are shared. Start time, star, category, and subtasks are omitted.",
+      "note": "确认前说明 v6 字段范围。"
+    },
+    "share.copy": {
+      "zh": "复制",
+      "en": "Copy",
+      "note": "用户确认分享的按钮。"
+    },
+    "quickAdd.invalidDeadline": {
+      "zh": "无法解析截止时间。直接添加将不设截止时间。",
+      "en": "The deadline could not be read. Adding this task now will leave it without a deadline.",
+      "note": "快速添加仍允许按预览手动保存。截止时间无法解析时，在保存前明确告知。"
+    },
+    "notifications.summarySingle": {
+      "zh": "今日任务概览 - 1 个任务今日到期",
+      "en": "Today's tasks - 1 task due today",
+      "note": "今日恰好一项到期时用英文单数。"
+    },
+    "share.taskTooLarge": {
+      "zh": "任务内容过长，无法生成分享链接。请缩短备注或减少子任务后重试。",
+      "en": "This task is too long to share. Shorten the note or remove some subtasks and try again.",
+      "note": "分享前按导入上限检查原文和链接。失败时保留剪贴板原内容。"
+    },
+    "capture.saveFailed": {
+      "zh": "灵感保存失败，文字已保留，请重试。",
+      "en": "Couldn’t save the idea. Your text is still here. Try again."
+    },
+    "capture.mergeFailed": {
+      "zh": "未能整理所选灵感，请检查选择后重试。",
+      "en": "Couldn’t organize the selected ideas. Check your selection and try again."
+    },
+    "capture.deleteFailed": {
+      "zh": "未能删除灵感，请重试。",
+      "en": "Couldn’t delete the ideas. Try again."
+    },
+    "menu.file": {
+      "zh": "文件",
+      "en": "File",
+      "note": "主窗口菜单栏标题（A13）。Mac 的「文件」是系统菜单，strings.json 没有这个 key（汇总 A13 补充）"
+    },
+    "menu.view": {
+      "zh": "显示",
+      "en": "View",
+      "note": "主窗口菜单栏标题（A13）。strings.json 的「显示」英文是别处用的 Shown，菜单标题另立 key（汇总 A13 补充）"
+    },
+    "menu.hideSidebar": {
+      "zh": "隐藏边栏",
+      "en": "Hide Sidebar",
+      "note": "「显示」菜单里折叠侧栏（对应 macOS 系统「显示 → 隐藏边栏」，Mac 的字符串表里没有）（汇总 A13 补充）"
+    },
+    "menu.showSidebar": {
+      "zh": "显示边栏",
+      "en": "Show Sidebar",
+      "note": "同上，侧栏折叠时显示"
+    },
+    "stepper.increase": {
+      "zh": "增加",
+      "en": "Increase",
+      "note": "步进钮（SpinButtons）的无障碍名称，界面上不显示；Mac 由系统 Stepper 提供，字符串表里没有"
+    },
+    "stepper.decrease": {
+      "zh": "减少",
+      "en": "Decrease",
+      "note": "同上。strings.json 的「减少」是统计里「较上月同期减少」用的，英文不同，另立 key"
+    },
+    "nav.back": {
+      "zh": "返回",
+      "en": "Back",
+      "note": "弹窗内推入页标题左侧的返回按钮（分类详情 → 分类内容）的悬停提示与无障碍名称（08 gaps N3）。Mac 由系统 NavigationStack 提供，字符串表里没有"
+    },
+    "calendar.icsOpened": {
+      "zh": "已在默认日历程序中打开「%@」",
+      "en": "Opened “%@” in your default calendar app",
+      "note": "「添加到日历」写好 .ics 并交给默认程序之后的底部提示（Mac 的「已添加到日历「%@」」带日历名，Windows 拿不到）。任务卡片菜单与详情的「分享 → 添加到日历」共用（gaps §7-3、quickadd-capture §8）"
+    },
+    "calendar.icsNoHandler": {
+      "zh": "没有可以打开日历文件（.ics）的程序",
+      "en": "No app is set to open calendar files (.ics)",
+      "note": "同上，系统里没有 .ics 的关联程序或打开失败时，「操作失败」提示框的说明（gaps §7-3）"
+    },
+    "file.filter.png": {
+      "zh": "PNG 图片",
+      "en": "PNG image",
+      "note": "「另存为」对话框的文件类型（分享卡片、月度复盘海报；gaps §2.1-9）。系统自己在后面加 (*.png)；Mac 的保存面板不显示类型，字符串表里没有"
+    },
+    "file.filter.images": {
+      "zh": "图片",
+      "en": "Images",
+      "note": "「打开」对话框的文件类型（海报的背景图；gaps §2.1-9）。同上"
+    },
+    "file.filter.json": {
+      "zh": "JSON 文件",
+      "en": "JSON file",
+      "note": "导出、导入备份的文件类型（07 backup §2.3）。同上"
+    },
+    "file.accessDenied": {
+      "zh": "没有权限访问 %@",
+      "en": "You don’t have permission to access %@",
+      "note": "导出备份失败、读备份文件失败的原因（07 backup §6.3）；%@ 是文件名。Mac 用系统的错误说明，字符串表里没有"
+    },
+    "file.notFound": {
+      "zh": "找不到 %@",
+      "en": "%@ can’t be found",
+      "note": "同上：文件或文件夹不存在。启动时数据文件夹所在的盘不在了也用这一句，%@ 是完整路径（错误窗口「数据库打开失败：<原因>」；Windows 报盘的根也找不到时，JDK 只给一句英文 Unable to determine if root directory exists，换成这一句；盘报其他错误时照用系统说明）"
+    },
+    "file.alreadyExists": {
+      "zh": "已存在同名文件 %@",
+      "en": "A file named %@ already exists",
+      "note": "启动错误窗口「数据库打开失败：<原因>」的原因：数据文件夹的位置上是一个文件（Java 的异常只有路径，Mac 用系统说明「…已存在同名文件」）；%@ 是完整路径。全面检查 01-frame/1 复检"
+    },
+    "file.notDirectory": {
+      "zh": "%@ 不是文件夹",
+      "en": "%@ isn’t a folder",
+      "note": "同上：路径中的一段不是文件夹"
+    },
+    "file.unavailable": {
+      "zh": "无法访问 %@",
+      "en": "Couldn’t access %@",
+      "note": "同上：其他没有系统说明的文件错误"
+    },
+    "file.invalidPath": {
+      "zh": "路径 %@ 无效",
+      "en": "The path %@ isn’t valid",
+      "note": "同上：DEADLINER_DATA_DIR 不是有效的 Windows 路径（例如 cmd 的 set X=\"…\" 把引号也算进去，或末尾带空格）；%@ 是原样的值"
+    },
+    "file.invalidLaunchArgument": {
+      "zh": "启动参数 --deadliner-data-dir 无效",
+      "en": "The --deadliner-data-dir launch argument isn’t valid",
+      "note": "同上：独立数据目录的启动参数解不出绝对路径。参数由应用自己写进快捷方式和 COM 登记，只有它们被改坏时才会出现；技术原因只写日志。复审 lifecycle/1"
+    }
+  }
+}

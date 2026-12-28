@@ -1,0 +1,14 @@
+# JDK 21 · scripts/ExportLocaleData.java · regions / yMMMEd / yMMMd / MMMEd / MMMd / grouping code point / months
+IE	E d MMM y	d MMM y	E, d MMM	d MMM	44	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sept	Oct	Nov	Dec
+AD AF AL AM AO AQ AR AS AW AX AZ BA BD BF BG BH BI BJ BL BN BO BQ BR BT BV BY CA CD CF CG CI CL CN CO CR CU CV CW CZ DJ DO DZ EC EE EG EH ES ET FO FR GA GE GF GL GN GP GQ GR GS GT GU GW HM HN HR HT HU ID IQ IR IS IT JO JP KG KH KM KP KR KW KZ LA LB LI LK LT LU LV LY MA MC MD ME MF MH MK ML MM MN MP MQ MR MX MZ NC NE NI NO NP OM PA PE PF PH PL PM PR PS PT PY QA RE RO RS RU SA SJ SK SM SN SO SR ST SV SY TD TF TG TH TJ TL TM TN TR TW UA UM US UY UZ VA VE VI VN WF YE YT	E, MMM d, y	MMM d, y	E, MMM d	MMM d	44	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec
+FI SE	E, d MMM y	d MMM y	E, d MMM	d MMM	160	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sept	Oct	Nov	Dec
+AE	E, d MMM y	d MMM y	E, d MMM	d MMM	44	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec
+AG AI BB BM BS CC CK CM CX CY DM ER FJ FK FM GB GD GG GH GI GM GY HK IL IM IO JE JM KE KI KN KY LC LR LS MG MO MS MU MV MW MY NA NF NG NR NU NZ PG PK PN PW RW SB SC SD SG SH SL SS SX SZ TC TK TO TT TV TZ UG VC VG VU WS ZM	E, d MMM y	d MMM y	E, d MMM	d MMM	44	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sept	Oct	Nov	Dec
+AU	E, d MMM y	d MMM y	E, d MMM	d MMM	44	Jan	Feb	Mar	Apr	May	June	July	Aug	Sept	Oct	Nov	Dec
+AT BE DE DK NL SI	E, d MMM y	d MMM y	E, d MMM	d MMM	46	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sept	Oct	Nov	Dec
+CH	E, d MMM y	d MMM y	E, d MMM	d MMM	8217	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sept	Oct	Nov	Dec
+IN	E, d MMM, y	d MMM y	E, d MMM	d MMM	44	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sept	Oct	Nov	Dec
+MT	E, dd MMM y	dd MMM y	E, d MMM	dd MMM	44	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sept	Oct	Nov	Dec
+ZA	E, dd MMM y	dd MMM y	E, dd MMM	dd MMM	160	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sept	Oct	Nov	Dec
+BW BZ	E, dd MMM y	dd MMM y	E, dd MMM	dd MMM	44	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sept	Oct	Nov	Dec
+ZW	E, dd MMM, y	dd MMM, y	E, dd MMM	dd MMM	44	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sept	Oct	Nov	Dec

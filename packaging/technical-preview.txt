@@ -1,0 +1,25 @@
+Deadliner for Windows 本地技术预览（Windows 10 / 11 x64）
+
+本包使用锁定的 Core CLI 原包自带的 Java 21 Windows x64 运行时。
+与正式版相比，缺少以下模块：
+{missing_modules}
+
+应用自带中英文星期、分地区的英文日期和数字分组、标题排序规则，补足应用在精简运行时所需的区域数据。
+运行时仍缺少完整的区域数据模块和辅助功能桥接，也没有 Windows 证书库模块（jdk.crypto.mscapi）：HTTPS 只信任 Java 自带的根证书，
+不信任另装进 Windows 证书库的根证书（例如公司代理或自建服务器的证书）。正式包同时信任两者。读屏与使用系统证书的场景仍待实机验证。
+
+在自己的 Windows 电脑上完整解压 ZIP。用临时数据试跑时，请在解压目录打开 PowerShell 并运行：
+  $env:DEADLINER_DATA_DIR = "$env:TEMP\Deadliner-Preview-Data"
+  .\Deadliner.cmd
+
+指定了数据目录时，应用只为该目录登记通知所需的注册表项，不建开始菜单快捷方式；数据目录或解压目录被删除后，下次启动应用会自动清掉这些登记。
+试用结束后也可以在解压目录运行下面的命令，删除应用为当前 Windows 用户登记的全部快捷方式、通知身份和未弹出的提醒（不动数据、设置和凭据）：
+  powershell -ExecutionPolicy Bypass -File .\register-shortcut.ps1 -Remove
+
+Windows 桌面启动、读屏、系统通知、剪贴板与系统对话框仍需真机验证。本包包含闭源 Lifi，仅供所有者在自己的电脑上使用。
+
+Local technical preview for Windows x64. This archive preserves the original runtime from the pinned Core CLI layer. The app supplies weekday names, regional English date formats, grouping separators and title sorting rules. Full JDK locale data and the accessibility bridge remain unavailable. Without jdk.crypto.mscapi, HTTPS trusts only the Java runtime's own root certificates, not roots added to the Windows certificate store; the full package trusts both. Use the PowerShell commands above to test with an isolated data directory. A separate data directory gets notification registry entries but no Start menu shortcut; they are removed at the next start once the directory is deleted, or at once with: powershell -ExecutionPolicy Bypass -File .\register-shortcut.ps1 -Remove
+
+Core version: {core_version}
+Core manifest: {manifest}
+Windows CLI layer: {layer}

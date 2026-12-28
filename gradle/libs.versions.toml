@@ -1,0 +1,27 @@
+# 版本以 Core 包为准。
+# Kotlin 全家桶、Ktor、Okio、SQLDelight 都来自 .deadliner-core/cli-windows/app 下的 jar，这里不再声明。
+[versions]
+kotlin = "2.2.21"                    # 官方编译器与插件；Core 用分叉工具链 2.2.21-0.3.0 编译，元数据 2.2.0
+compose-multiplatform = "1.13.0"     # 依赖 kotlin-stdlib 2.2.20、kotlinx-coroutines 1.9.0，均不高于 Core 自带版本
+compose-material3 = "1.9.0"          # Compose Multiplatform 1.13.0 对应的 material3
+kotlinx-coroutines-swing = "1.10.2"  # 与 Core 的 kotlinx-coroutines-core 1.10.2-0.3.0 同基础版本
+slf4j = "2.0.17"                     # 与 Core 包里的 slf4j-api 同版本
+fluent-icons = "v0.1.0"              # Fluent UI System Icons 的 Compose 版（compose-fluent，Apache-2.0）
+jna = "5.17.0"                       # Windows 原生 API（前台激活、凭据管理器等），只在 Windows 上调用
+
+[libraries]
+compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "compose-multiplatform" }
+compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose-multiplatform" }
+compose-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "compose-material3" }
+compose-ui-test = { module = "org.jetbrains.compose.ui:ui-test", version.ref = "compose-multiplatform" }
+kotlinx-coroutines-swing = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-swing", version.ref = "kotlinx-coroutines-swing" }
+slf4j-nop = { module = "org.slf4j:slf4j-nop", version.ref = "slf4j" }
+jna = { module = "net.java.dev.jna:jna", version.ref = "jna" }
+fluent-icons-core = { module = "io.github.compose-fluent:fluent-icons-core", version.ref = "fluent-icons" }
+fluent-icons-extended = { module = "io.github.compose-fluent:fluent-icons-extended", version.ref = "fluent-icons" }
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+compose-multiplatform = { id = "org.jetbrains.compose", version.ref = "compose-multiplatform" }
